@@ -2,45 +2,78 @@
 @tailwind components;
 @tailwind utilities;
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
+/* =========================
+   BASE RESET
+========================= */
 @layer base {
-  :root {
-    --font-inter: "Inter", sans-serif;
-    --font-playfair: "Playfair Display", serif;
-  }
-
-  html {
-    scroll-behavior: smooth;
-    color-scheme: dark;
-  }
-
+  html,
   body {
     margin: 0;
-    background-color: #000;
+    padding: 0;
+    background: #000;
     color: #fff;
+    scroll-behavior: smooth;
     overflow-x: hidden;
     font-family: var(--font-inter), sans-serif;
   }
-}
 
-@layer components {
-  .glass-card {
-    background: rgba(255, 255, 255, 0.03);
-    backdrop-filter: blur(20px) saturate(180%);
-    -webkit-backdrop-filter: blur(20px) saturate(180%);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  * {
+    box-sizing: border-box;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
   }
 }
 
-/* ─── Keyframes ─── */
+/* =========================
+   TYPOGRAPHY
+========================= */
+.font-serif {
+  font-family: var(--font-playfair), serif;
+}
+
+/* =========================
+   GLASS EFFECT (OPTIONAL)
+========================= */
+.glass-card {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+/* =========================
+   SCROLLBAR (PREMIUM)
+========================= */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+/* Fade In */
 @keyframes fadeIn {
   from {
     opacity: 0;
-    filter: blur(4px);
+    filter: blur(6px);
   }
   to {
     opacity: 1;
@@ -48,11 +81,12 @@
   }
 }
 
+/* Fade Up */
 @keyframes fadeUp {
   from {
     opacity: 0;
-    transform: translateY(28px);
-    filter: blur(6px);
+    transform: translateY(30px);
+    filter: blur(8px);
   }
   to {
     opacity: 1;
@@ -61,91 +95,115 @@
   }
 }
 
+/* Slow Zoom (Hero/Image) */
 @keyframes slowZoom {
   from {
     transform: scale(1);
   }
   to {
-    transform: scale(1.08);
-  }
-}
-
-/* ─── Utilities ─── */
-.animate-fadeIn {
-  animation: fadeIn 1.5s ease-out both;
-}
-.animate-fadeUp {
-  animation: fadeUp 0.7s ease-out both;
-}
-.animate-slowZoom {
-  animation: slowZoom 25s ease-in-out infinite alternate;
-}
-
-/* ─── Mobile ─── */
-@media (max-width: 768px) {
-  /* Kill heavy zoom animation on low-power devices */
-  .animate-slowZoom {
-    animation: none;
-    transform: scale(1.04);
-  }
-
-  .glass-card {
-    padding: 1.5rem;
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-  }
-}
-
-/* ─── Keyframes ─── */
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    filter: blur(4px);
-  }
-  to {
-    opacity: 1;
-    filter: blur(0);
-  }
-}
-
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(28px);
-    filter: blur(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-    filter: blur(0);
-  }
-}
-
-@keyframes slowZoom {
-  0% {
-    transform: scale(1);
-  }
-  100% {
     transform: scale(1.1);
   }
 }
 
-/* ─── Animation utilities ─── */
+/* =========================
+   UTILITIES
+========================= */
+
 .animate-fadeIn {
-  animation: fadeIn 1.5s ease-out both;
+  animation: fadeIn 1.2s ease-out both;
 }
 
-/* `both` = fills backwards (hidden before start) AND forwards (stays visible after) */
-/* This makes animation-delay work correctly for staggered card reveals */
 .animate-fadeUp {
-  animation: fadeUp 0.7s ease-out both;
+  animation: fadeUp 0.8s ease-out both;
 }
 
 .animate-slowZoom {
   animation: slowZoom 25s ease-in-out infinite alternate;
 }
 
-/* ─── Mobile ─── */
+/* =========================
+   HOVER MICRO-INTERACTIONS
+========================= */
+
+/* Smooth image hover */
+.img-hover {
+  transition:
+    transform 0.7s ease,
+    filter 0.5s ease;
+}
+
+.img-hover:hover {
+  transform: scale(1.05);
+  filter: brightness(1.05);
+}
+
+/* Link underline animation */
+.link-underline {
+  position: relative;
+  display: inline-block;
+}
+
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 0%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.7);
+  transition: width 0.4s ease;
+}
+
+.link-underline:hover::after {
+  width: 100%;
+}
+
+/* CTA arrow animation */
+.arrow-move {
+  transition: transform 0.3s ease;
+}
+
+.group:hover .arrow-move {
+  transform: translateX(4px);
+}
+
+/* =========================
+   GRADIENT TEXT (PREMIUM)
+========================= */
+.text-gradient {
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 1),
+    rgba(255, 255, 255, 0.8),
+    rgba(255, 255, 255, 0.5)
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* =========================
+   CINEMATIC OVERLAY
+========================= */
+.overlay-dark {
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.6),
+    rgba(0, 0, 0, 0.2),
+    transparent
+  );
+}
+
+/* =========================
+   PARALLAX OPTIMIZATION
+========================= */
+.parallax {
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+/* =========================
+   MOBILE OPTIMIZATION
+========================= */
 @media (max-width: 768px) {
   .animate-slowZoom {
     animation: none;
@@ -155,5 +213,10 @@
   .glass-card {
     padding: 1.5rem;
     backdrop-filter: blur(10px);
+  }
+
+  .text-gradient {
+    background: none;
+    -webkit-text-fill-color: white;
   }
 }
